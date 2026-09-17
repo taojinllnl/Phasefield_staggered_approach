@@ -1,15 +1,9 @@
 /* ---------------------------------------------------------------------
  *
- * Copyright (C) 2006 - 2020 by the deal.II authors
+ * Copyright (C) Tao Jin, PhD
+ *               University of Ottawa, Ottawa, Ontario, Canada
  *
- * This file is part of the deal.II library.
- *
- * The deal.II library is free software; you can use it, redistribute
- * it, and/or modify it under the terms of the GNU Lesser General
- * Public License as published by the Free Software Foundation; either
- * version 2.1 of the License, or (at your option) any later version.
- * The full text of the license can be found in the file LICENSE.md at
- * the top level directory of deal.II.
+ * Email: tao.jin@uottawa.ca
  *
  * ---------------------------------------------------------------------
 
@@ -18,30 +12,30 @@
  *         University of Ottawa, Ottawa, Ontario, Canada
  *         Oct. 2024
  */
-//
-// This method is created as a reference to compare with the monolithic schemes
-// regarding the convergence behavior (how fast or slow each time step
-// converges)
-// 1. Staggered solve (alternate minimization)
-// 2. Using TBB for stiffness assembly
-// 3. Using the history variable approach (maximum positive strain energy) to
-// enforce the
-//    irreversibility.
-// 4. For the convergence criteria, we use the residual-based criteria. That is,
-//    after each staggered iteration, we need to check the residuals for the
-//    displacement and the phasefield. The solution converges until both
-//    residuals are smaller than the prescribed tolerance.
-// 5. Add the adaptively mesh refinement option (Feb. 14th, 2026)
-// 6. Add the plane-stress option and flag (Feb. 15th, 2026)
-// 7. Add the phase-field AT-1, AT-2 model and phase-field cohesive zone model
-// (PF-CZM) (Feb. 17th, 2026)
-//    In order to accommodate nonlinear degradation functions for PF-CZM, the
-//    phase-field subproblem is programmed as a nonlinear problem solved by the
-//    Newton-Raphson iterations. For AT-2 model, the nonlinear solver should
-//    converge in one step for the phase-field subproblem.
-// 8. Add the phase-field AT-1 cohesive model (Apr. 8th, 2026)
-// 9. Add the option for Anderson acceleration and over-relaxation (Apr. 27th,
-// 2026)
+
+/* This method is created as a reference to compare with the monolithic schemes
+ * regarding the convergence behavior (how fast or slow each time step
+ * converges)
+ * 1. Staggered solve (alternate minimization)
+ * 2. Using TBB for stiffness assembly
+ * 3. Using the history variable approach (maximum positive strain energy) to
+ *    enforce the irreversibility.
+ * 4. For the convergence criteria, we use the residual-based criteria. That is,
+ *    after each staggered iteration, we need to check the residuals for the
+ *    displacement and the phasefield. The solution converges until both
+ *    residuals are smaller than the prescribed tolerance.
+ * 5. Add the adaptively mesh refinement option (Feb. 14th, 2026)
+ * 6. Add the plane-stress option and flag (Feb. 15th, 2026)
+ * 7. Add the phase-field AT-1, AT-2 model and phase-field cohesive zone model
+ *    (PF-CZM) (Feb. 17th, 2026)
+ *    In order to accommodate nonlinear degradation functions for PF-CZM, the
+ *    phase-field subproblem is programmed as a nonlinear problem solved by the
+ *    Newton-Raphson iterations. For AT-2 model, the nonlinear solver should
+ *    converge in one step for the phase-field subproblem.
+ * 8. Add the phase-field AT-1 cohesive model (Apr. 8th, 2026)
+ * 9. Add the option for Anderson acceleration and over-relaxation (Apr. 27th,
+ * 2026)
+ */
 
 #include <deal.II/grid/grid_generator.h>
 #include <deal.II/grid/grid_in.h>
