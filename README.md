@@ -108,8 +108,8 @@ Surface tractions and body forces need no code; set them in the `Problem` subsec
 ### Testing
 In the build folder:
 ```sh
-make && ctest -j4                      # all tests
-REGRESSION_EXACT=1 ctest -j4           # require bitwise identical results
+make && ctest -j5                      # all tests, about 10 s
+REGRESSION_EXACT=1 ctest -j5           # require bitwise identical results
 ctest -R unit                          # unit tests only, < 1 s
 ```
 - **Unit tests** (`unit_tests/unit_tests.cc`): finite-difference checks of the spectral projectors, the stress and tangent of the material model (3D, plane strain, both plane stress splits) and the derivatives of the degradation and crack geometric functions.
