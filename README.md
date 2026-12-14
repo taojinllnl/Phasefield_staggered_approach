@@ -54,7 +54,7 @@ make release    # or: make debug (switches the build type and rebuilds)
 ### How to run
 Run from the folder that holds the input file; all inputs are read relative to the current directory and all outputs are written there:
 ```sh
-cd examples/simple_shear_test
+cd examples/simple_shear_test/adaptive_refine
 ../../build/main                   # reads parameters.prm
 ../../build/main other_input.prm   # or a given input file
 ```
@@ -65,8 +65,8 @@ The dimension is the entry `Problem/Dimension` of the input file (2 or 3); it is
 |---|---|---|
 | `examples/1D_bar_test/<model>` | 1 | Bar 200 x 1 under uniaxial tension (displacement of the right end); AT-1, AT-1-cohesive, AT-2 and PFCZM with linear, exponential and Cornelissen softening. |
 | `examples/simple_tension_test` | 2 | Unit square plate (mesh `square_tension_structured.msh`), tension by the displacement of the top edge. |
-| `examples/simple_shear_test` | 3 | Unit square plate (mesh `square_shear_structured.msh`), shear by the horizontal displacement of the top edge. |
-| `examples/L_shape_bending_2D_test` | 4 | L-shaped panel (mesh `L-Shape.msh`), displacement at the point (470, 250). |
+| `examples/simple_shear_test/<refinement>` | 3 | Unit square plate (mesh `square_shear_structured.msh`), shear by the horizontal displacement of the top edge; `adaptive_refine` (refinement in the crack zone during the run) and `pre_refine` (refinement of the region x > 0.475, y < 0.525 before the run). |
+| `examples/L_shape_bending_2D_test/<refinement>` | 4 | L-shaped panel (mesh `L-Shape.msh`), displacement at the point (470, 250); `pre_refine` (refinement of the region 242 < y < 312.5, x < 258 before the run) and `adaptive_refine` (refinement at the corner before the run, then in the crack zone during the run). |
 
 The folders also hold `plot_energy.py` and/or `plot_reaction_force.py`, which plot `Energy.hist` and `Reaction_force.hist` after a run.
 
