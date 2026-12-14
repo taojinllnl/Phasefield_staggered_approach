@@ -1,0 +1,235 @@
+# Listing of Parameters
+# ---------------------
+# Material ids, time intervals and the material data of each region are set
+# below; "include <file name>" reads further entries (e.g. the material
+# regions) from another file.
+
+subsection Problem
+  # Spatial dimension (2 or 3)
+  set Dimension = 2
+
+  # Geometry, boundary conditions and loading
+  # (1 - uniaxial tension of a 1D bar, 2 - simple tension test of a square
+  # plate, mesh square_tension_structured.msh, 3 - simple shear test of a
+  # square plate, mesh square_shear_structured.msh, 4 - L-shaped panel,
+  # mesh L-Shape.msh)
+  set Scenario number = 1
+
+  # If it is 2D, is it plane stress? (yes or no)
+  set Plane stress = yes
+
+  # Spectral split for plane stress (in-plane or 3D): in-plane is the 2D
+  # split of the in-plane strain with lambda* = 2 mu lambda / (lambda + 2 mu),
+  # 3D the 3D split of the strain with eps_zz from sigma_zz = 0
+  set Plane stress split = 3D
+
+  # Boundary id for the reaction forces (negative: no reaction forces)
+  set Reaction force boundary id = 0
+
+  # Body force in the reference configuration, unit: N/m^3
+  # (gravity: (0, 0, rho_0*g))
+  set Body force x component = 0.0
+  set Body force y component = 0.0
+  set Body force z component = 0.0
+
+  # Surface traction t = value * n (n outward normal, positive value =
+  # tension), dead load on the reference configuration. Boundary id of the
+  # loaded faces (negative: no surface traction); it must not carry a
+  # Dirichlet condition in every loaded component (checked at step 1).
+  # Ramp: linear (value * t / t_end) or constant (full value from step 1)
+  set Surface traction boundary id = -1
+  set Surface normal traction      = 0.0
+  set Surface traction ramp        = linear
+
+end
+
+subsection Model
+  # Phase-field model (AT1, AT2, AT1-Cohesive or PFCZM)
+  set Phase-field model = PFCZM
+
+  # Material ids of the mesh (comma-separated list); each id needs a
+  # subsection "Material region <id>" (below, or in a separate file read
+  # with a line "include <file name>")
+  set Material region ids = 0
+end
+
+subsection Time
+  # Time intervals separated by ";", each given as
+  #   end time, time step size, load rate
+  # (load rate: applied displacement of the scenario per unit time).
+  # The first interval starts at 0, each further one at the end of the
+  # previous one; the simulation ends at the end of the last interval.
+  set Time intervals = 0.014, 1.0e-3, 1.0
+end
+
+subsection Finite element system
+  # Polynomial degree
+  set Polynomial degree = 1
+
+  # Gauss quadrature order
+  set Quadrature order  = 2
+end
+
+subsection Mesh refinement
+  # pre-refine or adaptive-refine
+  set Strategy = pre-refine
+
+  # Number of global refinements across the entire domain
+  set Global refinements = 0
+
+  # Local pre-refinement times along the crack path that is known a priori
+  set Local pre-refinements = 4
+
+  # Maximum number of adaptive refinements in each step
+  # (a large number means no limit)
+  set Max adaptive refinements per step = 100
+
+  # Maximum allowed cell refinement level (a large number means no limit)
+  set Max allowed refinement level = 100
+
+  # Cells with a nodal phase-field value above this threshold are refined
+  set Phase-field threshold = 0.4
+
+  # Allowed maximum ratio between mesh size h and length scale l inside the
+  # crack zone (nodal phase-field value above the threshold)
+  set Max h/l ratio = 0.5
+end
+
+subsection Staggered scheme
+  # Number of staggered iterations allowed per time step
+  set Max iterations = 20000
+
+  # Convergence: residual and increment tolerances of u and d
+  set Tolerance u residual  = 1.0e-6
+  set Tolerance d residual  = 1.0e-6
+  set Tolerance u increment = 1.0e-6
+  set Tolerance d increment = 1.0e-6
+
+  # Over-relaxation omega (1.0 means no relaxation)
+  set Over-relaxation omega = 1.8
+
+  # Anderson acceleration depth (0 means no acceleration)
+  set Anderson acceleration depth = 1
+
+  # Switch from over-relaxation to Anderson acceleration after this number
+  # of consecutive residual reductions
+  set Residual reductions before Anderson = 5
+
+  # Suspend over-relaxation and Anderson acceleration for the rest of the
+  # time step if the u- or d-Newton hits its max iterations (true or false)
+  # (older versions: false)
+  set Suspend acceleration after capped sub-solve = true
+
+  # Also reject an Anderson step that points against the plain staggered
+  # increment (u and d) of the same iteration (true or false)
+  # (older versions: false)
+  set Reject reversing Anderson step = true
+end
+
+subsection Displacement subproblem
+  # Newton iterations allowed (accepted unconverged when reached)
+  set Max Newton iterations = 20
+
+  # Newton tolerance
+  set Newton tolerance = 1.0e-9
+
+  # Backtracking line search (Armijo on the energy) (true or false)
+  # (older versions: false)
+  set Line search = true
+end
+
+subsection Phase-field subproblem
+  # Newton iterations allowed (accepted unconverged when reached)
+  set Max Newton iterations = 20
+
+  # Newton tolerance
+  set Newton tolerance = 1.0e-9
+
+  # Lower bound on the phase field
+  # (none, zero, or previous step: d >= d_n, then the crack driving force
+  # is the current positive strain energy instead of its history maximum)
+  # (older versions: none)
+  set Lower bound = zero
+
+  # Upper bound on the phase field, d <= 1 (none or one)
+  # (one requires a residual stiffness > 0 in every region)
+  # (older versions: none)
+  set Upper bound = one
+
+  # Tangent of the phase-field Newton (exact or convexified): convexified
+  # clamps the local Hessian coefficient at 0 (modified Newton, stays
+  # positive definite, Cholesky); exact can be indefinite with lower bound
+  # previous step (LU fallback); older versions: exact
+  set Tangent = convexified
+
+  # Backtracking line search (Armijo on the phase-field energy) along the
+  # projected Newton path, every trial within the bounds (true or false)
+  set Line search = false
+end
+
+subsection Linear solver
+  # Direct or CG
+  set Type = Direct
+end
+
+subsection Output
+  # Name of the log file
+  set Log file name = Uniaxial_tension_test.log
+
+  # Write the staggered iteration history to the log file? (yes or no)
+  set Iteration history = yes
+
+  # Write a .vtu file every this many time steps (the initial state and the
+  # last step are always written); Solution-2d.pvd lists all written files
+  # with their time for ParaView
+  set VTU output interval = 100
+
+  # Directory for the .vtu files, Solution-2d.pvd and original_mesh.vtu
+  # (relative to the run directory, created if needed; empty = run directory)
+  set VTU output directory = vtu
+end
+
+subsection Checkpoint
+  # Write checkpoint-<step>.bin into the checkpoint directory every this
+  # many time steps and after the last step (0: no checkpoints; pre-refine
+  # meshes only)
+  set Checkpoint interval = 0
+  # Most recent checkpoint files of this run kept (0: all)
+  set Checkpoints kept = 2
+  # Directory for the checkpoint files (created if needed; empty: current
+  # directory)
+  set Checkpoint directory = restart
+  # Checkpoint file to continue from, relative to the run directory, e.g.
+  # restart/checkpoint-100.bin (empty: start at t = 0); the log file is
+  # appended to
+  set Restart from = restart/checkpoint-12.bin
+end
+
+# Material data of region 0 (all values in consistent units)
+subsection Material region 0
+  # Lame constants
+  set Lame lambda = 8.3333333333333
+  set Lame mu     = 12.5
+
+  # Phase-field length scale l and critical energy release rate gc
+  set Length scale                 = 5.0
+  set Critical energy release rate = 0.12e-3
+
+  # Tensile strength ft (not used by AT2)
+  set Tensile strength = 3.0e-3
+
+  # Rational degradation function (PFCZM, AT1-Cohesive):
+  # g(d) = (1-d)^p / [(1-d)^p + a1 d + a1 a2 d^2 + a1 a3 d^3]
+  # PFCZM linear softening: p = 2, a2 = -0.5, a3 = 0
+  # PFCZM exponential softening: p = 2.5, a2 = 2^(5/3) - 3 = 0.1748, a3 = 0
+  set Degradation exponent p     = 2.5
+  set Degradation coefficient a2 = 0.1748
+  set Degradation coefficient a3 = 0.0
+
+  # Optional entries (defaults in brackets)
+  # Viscosity eta of the phase-field regularization [0]
+  set Viscosity = 0.0e-6
+  # Residual stiffness k: degradation (1 - k) g(d) + k [1.0e-9]
+  # (older versions: 0)
+  set Residual stiffness = 1.0e-9
+end
