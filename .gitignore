@@ -3,16 +3,32 @@
 .settings/
 *.swp
 
+# example and run outputs
 *.vtu
+*.pvd
 *.hist
 *.log
+*.eps
 
+# out-of-source build folder, and leftovers of an in-source configure
+# (stopped by CMakeLists.txt)
+build/
 CMakeCache.txt
 CMakeFiles/
 Makefile
 cmake_install.cmake
 compile_commands.json
 main
+CTestTestfile.cmake
+Testing/
+/run_unit_tests
+
+# regression runs (ctest) and saved reference runs
+regression_runs/
+tests/
+
+.vscode/
+.cache/
 
 # Claude Code local settings
 .claude/settings.local.json
