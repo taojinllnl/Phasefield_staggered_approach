@@ -2,15 +2,14 @@
 # ---------------------
 subsection Scenario  
   # Geometry, loading and boundary conditions scenario
-  # 1 - square tension (2D unstructured mesh)
-  # 2 - square shear   (2D unstructured mesh)
-  # 3 - square tension (2D structured mesh)
-  # 4 - square shear   (2D structured mesh)
-  # 9 - 2D L-shape bending (2D structured) 
-  set Scenario number = 9
+  # 1 - 1D bar (2D structured)
+  # 2 - square tension (2D structured mesh)
+  # 3 - square shear   (2D structured mesh)
+  # 4 - L-shape bending (2D)
+  set Scenario number = 3
 
   # Name of the log file
-  set Log file name = L_shape_2D_bending_structured.log
+  set Log file name = square_shear_structured.log
   
   # Shall we write the iteration history to the log file? (yes or no)
   set Output iteration history = yes
@@ -18,17 +17,27 @@ subsection Scenario
   # Type of convergence strategy for alternate minimization (Residual or Energy or SinglePass)
   set AM convergence strategy = Residual
   
-  # Phase-field model type (AT1 or AT2 or PFCZM)
-  set Phase-field model type = PFCZM
+  # Phase-field model type (AT1 or AT1-Cohesive or AT2 or PFCZM)
+  set Phase-field model type = AT2
   
   # If it is 2D case, is it plane-stress? (yes or no)
   set Plane stress = yes
-  
+
+  # Over relaxation omega (1.0 means no relaxation)
+  set Over relaxation omega = 1.8
+
+  # Anderson acceleration depth (0 means no acceleration)
+  set Anderson acceleration depth = 2
+
+  # Switch from over-relaxation to Anderson acceleration 
+  # after the number steps of consecustive residual reduction
+  set Relaxation to Anderson acceleration switch = 5
+
   # Linear solver type (Direct or CG)
   set Linear solver type = CG
   
   # Mesh refinement strategy (pre-refine or adaptive-refine)
-  set Mesh refinement strategy = pre-refine
+  set Mesh refinement strategy = adaptive-refine
 
   # Global refinement times across the entire domain
   set Global refinement times = 0
@@ -86,10 +95,10 @@ end
 subsection Nonlinear solver
   # Maximum allowed number of alternate minimization iteration
   set Max AM iteration = 10000
-  
+
   # Number of Newton-Raphson iterations allowed
   set Max iterations Newton-Raphson = 30
-  
+
   # Displacement residual tolerance
   set Tolerance displacement residual       = 1.0e-6
 
@@ -105,7 +114,7 @@ end
 
 subsection Time
   # End time
-  set End time       = 2.0
+  set End time       = 30.0e-3
   
   # Time data groups
   set Time data file = timeDataFile

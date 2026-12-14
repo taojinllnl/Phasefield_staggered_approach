@@ -1,6 +1,7 @@
 *.cproject
 *.project
 .settings/
+*.swp
 
 *.vtu
 *.hist
@@ -11,4 +12,4 @@ CMakeFiles/
 Makefile
 cmake_install.cmake
 compile_commands.json
-
+main

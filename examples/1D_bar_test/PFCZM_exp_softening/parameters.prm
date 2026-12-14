@@ -2,12 +2,11 @@
 # ---------------------
 subsection Scenario  
   # Geometry, loading and boundary conditions scenario
-  # 1 - square tension (2D unstructured mesh)
-  # 2 - square shear   (2D unstructured mesh)
-  # 3 - square tension (2D structured mesh)
-  # 4 - square shear   (2D structured mesh)
-  #12 - 1D bar (2D structured) 
-  set Scenario number = 12
+  # 1 - 1D bar (2D structured) 
+  # 2 - square tension (2D structured mesh)
+  # 3 - square shear   (2D structured mesh)
+  # 4 - L-shape bending (2D) 
+  set Scenario number = 1
   
   # Name of the log file
   set Log file name = 1D_bar.log
@@ -19,7 +18,7 @@ subsection Scenario
   set AM convergence strategy = Residual
 
   # Phase-field model type (AT1 or AT2 or PFCZM)
-  set Phase-field model type = AT1
+  set Phase-field model type = PFCZM
 
   # If it is 2D case, is it plane stress? (yes or no)
   set Plane stress = yes
@@ -88,7 +87,7 @@ subsection Nonlinear solver
   set Max AM iteration = 10000
 
   # Number of Newton-Raphson iterations allowed
-  set Max iterations Newton-Raphson = 30
+  set Max iterations Newton-Raphson = 10
 
   # Displacement residual tolerance
   set Tolerance displacement residual       = 1.0e-6

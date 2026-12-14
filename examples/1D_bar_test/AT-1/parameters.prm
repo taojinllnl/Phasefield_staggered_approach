@@ -2,12 +2,11 @@
 # ---------------------
 subsection Scenario  
   # Geometry, loading and boundary conditions scenario
-  # 1 - square tension (2D unstructured mesh)
-  # 2 - square shear   (2D unstructured mesh)
-  # 3 - square tension (2D structured mesh)
-  # 4 - square shear   (2D structured mesh)
-  #12 - 1D bar (2D structured) 
-  set Scenario number = 12
+  # 1 - 1D bar (2D structured) 
+  # 2 - square tension (2D structured mesh)
+  # 3 - square shear   (2D structured mesh)
+  # 4 - L-shape bending (2D)
+  set Scenario number = 1
   
   # Name of the log file
   set Log file name = 1D_bar.log
@@ -19,7 +18,7 @@ subsection Scenario
   set AM convergence strategy = Residual
 
   # Phase-field model type (AT1 or AT2 or PFCZM)
-  set Phase-field model type = AT2
+  set Phase-field model type = AT1
 
   # If it is 2D case, is it plane stress? (yes or no)
   set Plane stress = yes
@@ -97,7 +96,7 @@ subsection Nonlinear solver
   set Tolerance phasefield residual         = 1.0e-9
   
   # Displacement increment tolerance
-  set Tolerance displacement increment      = 1.0e-3
+  set Tolerance displacement increment      = 1.0e-5
   
   # Phasefield increment tolerance
   set Tolerance phasefield increment        = 1.0e-5
