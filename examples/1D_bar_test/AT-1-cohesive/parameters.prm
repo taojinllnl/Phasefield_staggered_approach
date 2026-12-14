@@ -59,7 +59,7 @@ subsection Time
   # (load rate: applied displacement of the scenario per unit time).
   # The first interval starts at 0, each further one at the end of the
   # previous one; the simulation ends at the end of the last interval.
-  set Time intervals = 0.08, 1.0e-3, 1.0; 0.20, 2.0e-2, 1.0
+  set Time intervals = 0.2, 1.0e-3, 1.0
 end
 
 subsection Finite element system
