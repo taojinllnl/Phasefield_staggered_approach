@@ -93,6 +93,7 @@ TARGET_INCLUDE_DIRECTORIES(run_unit_tests PRIVATE ${CMAKE_SOURCE_DIR}/source)
 ENABLE_TESTING()
 FIND_PACKAGE(Python3 REQUIRED COMPONENTS Interpreter)
 FOREACH(_case bar_exponential_onset bar_restart tension_coarse
+               tension_previous_step bar_at1_previous_step
                bar_surface_traction)
   ADD_TEST(NAME ${_case}
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/regression/run_test.py

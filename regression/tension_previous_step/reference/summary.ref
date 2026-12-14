@@ -1,0 +1,9 @@
+Summary
+    Time steps                    = 200
+    Staggered iterations          = 531 (max 6 in time step 191)
+    Linear solves                 = 1311
+    Direct solver u               = 543 Cholesky, 0 LU (not positive definite)
+    Direct solver d               = 768 Cholesky, 0 LU (not positive definite)
+    Hanging d DoFs out of bounds  = 0 (constraints re-imposed)
+    Anderson steps rejected       = 9 residual increased, 0 against the plain increment
+    Line search u                 = 0 damped Newton steps, 0 step halvings

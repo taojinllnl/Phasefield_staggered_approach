@@ -108,8 +108,8 @@ Surface tractions and body forces need no code; set them in the `Problem` subsec
 ### Testing
 In the build folder:
 ```sh
-make && ctest -j5                      # all tests, about 10 s
-REGRESSION_EXACT=1 ctest -j5           # require bitwise identical results
+make && ctest -j7                      # all tests, about 25 s
+REGRESSION_EXACT=1 ctest -j7           # require bitwise identical results
 ctest -R unit                          # unit tests only, < 1 s
 ```
 - **Unit tests** (`unit_tests/unit_tests.cc`): finite-difference checks of the spectral projectors, the stress and tangent of the material model (3D, plane strain, both plane stress splits) and the derivatives of the degradation and crack geometric functions.
@@ -118,6 +118,8 @@ ctest -R unit                          # unit tests only, < 1 s
   - `bar_restart`: the same through a checkpoint and restart;
   - `tension_coarse`: tension test on a coarse mesh through the final break;
   - `bar_surface_traction`: transverse traction on the 1D bar; analytic check of the reaction force (statics) and of the external work (Clapeyron).
+  - `tension_previous_step`: `tension_coarse` with the lower bound d >= d_n (`previous step`);
+  - `bar_at1_previous_step`: AT1 bar with the bound d >= d_n through the break; analytic check that the elastic threshold follows from the bound (no damage below psi_c = 3 gc / (16 l)), that the crack energy of the broken bar is gc within 5% and that it never decreases.
 
 `regression/run_test.py <case>` runs a single case (binary `build/main`, or `--binary <path>`); `regression/run_test.py <case> --update` stores new references after an intended change of results. The runs are kept in `regression_runs/<case>/`.
 
