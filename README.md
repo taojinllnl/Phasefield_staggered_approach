@@ -4,17 +4,17 @@ The staggered approach based on the alternate minimization for phase-field fract
 ### Purpose
 This repository is created mainly as a baseline for comparing its convergence behavior with various phase-field monolithic solvers, such as the limited-memory BFGS (L-BFGS) and the L-BFGS-B schemes. The staggered approach has the following features:
 
-1. At each load (pseudo-time) step, the displacement sub-problem (nonlinear) and the phase-field sub-problem are solved alternatively.
+1. At each load (pseudo-time) step, the displacement sub-problem (nonlinear) and the phase-field sub-problem (nonlinear for cohesive type of phase-field models) are solved alternatively.
 2. Several options of convergence criteria are provided, including the single-pass criteria (not practical), the energy-based criteria, and the residual-based criteria.
-3. The damage irreversibility is enforced using the history variable (maximum positive strain energy) approach, optionally together with bounds on the phase field.
+3. The damage irreversibility is enforced using the history variable (maximum positive strain energy) approach, optionally together with bounds on the phase field (active-set method).
 4. Various phase-field models, including the AT-1 and AT-2 models for brittle fracture (Griffith), as well as several cohesive phase-field models for quasi-brittle fracture, are provided.
 5. The techniques of the over-relaxation and the Anderson acceleration are provided to speed up the convergence of the staggered iterations.
 
-The u and d Newton loops are capped at a maximum number of iterations and accepted unconverged when the cap is hit (inexact sub-solves); the outer staggered loop takes care of convergence.
+The u and d Newton loops are capped at a maximum number of iterations and accepted unconverged when the cap is hit (inexact sub-solves); the outer staggered loop takes care of convergence by checking both the absolute residuals and the solution increments.
 
 ### Recent Updates
 1. Solver improvements ported from the hydrogen-assisted staggered solver (Dec. 2026), see "Use of AI" below. The input format changed: all input, including the material data and the time intervals, is now in `parameters.prm` (the `materialDataFile` and `timeDataFile` files are gone), and the code moved from `SourceCode/main.cc` into `main.cc` and `source/`.
-2. Add the techniques of the over-relaxation and the Anderson acceleration are provided to speed up the convergence of the staggered iterations. To recover the naive staggered approach, simply set ```Over-relaxation omega = 1.0``` and ```Anderson acceleration depth = 0``` in the ```parameters.prm``` file (Apr. 29th, 2026).
+2. The techniques of the over-relaxation and the Anderson acceleration are provided to speed up the convergence of the staggered iterations. To recover the naive staggered approach, simply set ```Over-relaxation omega = 1.0``` and ```Anderson acceleration depth = 0``` in the ```parameters.prm``` file (Apr. 29th, 2026).
 3. Add the option of AT-1 cohesive model (Apr. 10th, 2026).
 4. Add the adaptive mesh refinement option, remove some unused items in the parameters.prm file (Feb. 14th, 2026).
 5. Add the plane-stress option to the code and input files (Feb. 15th, 2026).
@@ -23,7 +23,6 @@ The u and d Newton loops are capped at a maximum number of iterations and accept
 ### Use of AI
 - Role of the author: the human author wrote the first draft of this solver, including the structure of the staggered scheme, the linear and nonlinear solvers for each sub-problem, the phase-field models (AT-1, AT-2, AT-1 cohesive, PFCZM), quadrature-level updates, the element formulation (stiffness and residual), the implementation of Anderson acceleration, over-relaxation and their switch logic, the convergence criteria, the adaptive mesh refinement, and the example problems.
 - Role of Claude Code: the improvements that Claude Code made to the author's hydrogen-assisted staggered solver were ported to this purely mechanical solver (the parts on the hydrogen diffusion left out): robustness of the nonlinear solvers (bound constraints, line search, modified Newton), direct solvers with reused orderings, all input in one parameter file, removing repeated data definitions, splitting the code into several files, code format, unit tests and regression tests, checkpoint/restart, and the log and ParaView output.
-- Changes that alter results compared with the first draft: the new defaults of the phase-field bounds (lower bound zero, upper bound one), the residual stiffness k = 1e-9 (older inputs used 0; the upper bound one needs k > 0), the convexified phase-field tangent, the acceleration safeguard (suspend the acceleration after a capped sub-solve), the rejection of Anderson steps that point against the plain staggered increment, the line search of the u-Newton, and the 3D spectral split for plane stress (eps_zz from sigma_zz = 0). To get close to the old behavior, set in the parameter file: `Lower bound = none`, `Upper bound = none` and `Tangent = exact` (Phase-field subproblem), `Line search = false` (Displacement subproblem), `Suspend acceleration after capped sub-solve = false` and `Reject reversing Anderson step = false` (Staggered scheme), `Plane stress split = in-plane` (Problem), and `Residual stiffness = 0` in each material region.
 
 ### Features
 - Phase-field models: AT1, AT2, AT1-Cohesive and the phase-field regularized cohesive zone model (PFCZM, linear, exponential or Cornelissen softening through the rational degradation function).
