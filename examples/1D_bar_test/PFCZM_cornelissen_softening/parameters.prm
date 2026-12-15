@@ -97,7 +97,7 @@ end
 
 subsection Staggered scheme
   # Number of staggered iterations allowed per time step
-  set Max iterations = 10000
+  set Max iterations = 20000
 
   # Convergence test (Residual, Energy or SinglePass): Residual = residuals
   # and increments of u and d below the tolerances below; Energy = angle of
