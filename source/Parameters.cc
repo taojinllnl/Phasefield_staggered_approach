@@ -598,9 +598,22 @@ namespace PhaseField
                           "Direct",
                           Patterns::Selection(
                             selection_pattern<LinearSolverType>()),
-                          "Solver for the linear systems of all three "
-                          "subproblems: Direct (Cholesky with LU fallback for "
-                          "u and d, LU for C) or CG (SSOR preconditioner)");
+                          "Solver for the linear systems of the u and d "
+                          "subproblems: Direct (Cholesky with LU fallback) or "
+                          "CG");
+
+        prm.declare_entry("Preconditioner",
+                          "SSOR",
+                          Patterns::Selection(
+                            selection_pattern<CGPreconditioner>()),
+                          "Preconditioner of CG (used only with Type = CG): "
+                          "SSOR or Jacobi");
+
+        prm.declare_entry("SSOR relaxation parameter",
+                          "1.2",
+                          Patterns::Double(0.0, 2.0),
+                          "Relaxation parameter omega of SSOR, 0 < omega < 2 "
+                          "(used only with Preconditioner = SSOR)");
       }
       prm.leave_subsection();
     }
@@ -612,6 +625,14 @@ namespace PhaseField
       {
         m_type_linear_solver =
           parse_selection<LinearSolverType>(prm.get("Type"));
+        m_cg_preconditioner =
+          parse_selection<CGPreconditioner>(prm.get("Preconditioner"));
+        m_ssor_relaxation = prm.get_double("SSOR relaxation parameter");
+        // SSOR is positive definite only for 0 < omega < 2 (the pattern
+        // includes the end points)
+        AssertThrow(m_ssor_relaxation > 0.0 && m_ssor_relaxation < 2.0,
+                    ExcMessage("Linear solver: 'SSOR relaxation parameter' "
+                               "must lie in (0, 2)."));
       }
       prm.leave_subsection();
     }

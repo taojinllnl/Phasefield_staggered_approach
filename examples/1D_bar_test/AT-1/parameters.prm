@@ -176,6 +176,13 @@ end
 subsection Linear solver
   # Direct or CG
   set Type = Direct
+
+  # Preconditioner of CG (used only with Type = CG): SSOR or Jacobi
+  set Preconditioner = SSOR
+
+  # Relaxation parameter omega of SSOR, 0 < omega < 2 (used only with
+  # Preconditioner = SSOR)
+  set SSOR relaxation parameter = 1.2
 end
 
 subsection Output
