@@ -334,9 +334,12 @@ namespace PhaseField
                  2 * mp.lame_mu * projector_negative;
     m_mechanical_C = mechanical_degradation * C_positive + C_negative;
 
-    // 3D plane-stress split: static condensation of eps_zz (d sigma_zz = 0),
-    // C_ab - C_ab33 C_33cd / C_3333. e_z is an eigenvector, so the coupling
-    // is purely volumetric, C_ab33 = lambda_tr delta_ab.
+    // 3D plane-stress split: static condensation of eps_zz. d sigma_zz = 0
+    // gives d eps_zz = -C_33cd d eps_cd / C_3333, so the in-plane tangent is
+    // C_abcd - C_ab33 C_33cd / C_3333. e_z is an eigenvector, so the coupling
+    // is purely volumetric, C_ab33 = C_33ab = lambda_tr delta_ab with
+    // lambda_tr = lambda (g_k H(tr eps) + H(-tr eps)), and
+    // C_3333 = lambda_tr + 2 mu (g_k H(eps_zz) + H(-eps_zz)).
     if (plane_stress_3d_split)
       {
         const double lambda_tr =
