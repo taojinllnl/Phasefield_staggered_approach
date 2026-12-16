@@ -26,6 +26,7 @@ Testing/
 # regression runs (ctest) and saved reference runs
 regression_runs/
 tests/
+old_examples_results/
 
 .vscode/
 .cache/
