@@ -60,6 +60,13 @@ namespace PhaseField
     CG
   };
 
+  // preconditioner of CG
+  enum class CGPreconditioner
+  {
+    jacobi,
+    ssor
+  };
+
   // spectral split for 2D plane stress: the 2D split of the in-plane strain
   // with lambda* = 2 mu lambda / (lambda + 2 mu), or the 3D split of the
   // strain with eps_zz from sigma_zz = 0
@@ -174,6 +181,14 @@ namespace PhaseField
     static constexpr std::array<std::pair<LinearSolverType, const char *>, 2>
       table{
         {{LinearSolverType::direct, "Direct"}, {LinearSolverType::CG, "CG"}}};
+  };
+
+  template <>
+  struct SelectionNames<CGPreconditioner>
+  {
+    static constexpr std::array<std::pair<CGPreconditioner, const char *>, 2>
+      table{{{CGPreconditioner::jacobi, "Jacobi"},
+             {CGPreconditioner::ssor, "SSOR"}}};
   };
 
   // "AT1|AT1-Cohesive|..." for Patterns::Selection

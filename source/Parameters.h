@@ -200,6 +200,9 @@ namespace PhaseField
     struct LinearSolver
     {
       LinearSolverType m_type_linear_solver;
+      // used only with CG; the relaxation parameter only with SSOR
+      CGPreconditioner m_cg_preconditioner;
+      double           m_ssor_relaxation;
 
       static void
       declare_parameters(ParameterHandler &prm);

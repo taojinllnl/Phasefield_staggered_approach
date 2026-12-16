@@ -32,7 +32,7 @@ The u and d Newton loops are capped at a maximum number of iterations and accept
 - Several material regions (by mesh material id), each with its own data.
 - Dirichlet loading by the scenario (see below), plus surface normal traction and body force from the input file.
 - Mesh refinement: pre-refinement along a known crack path, or adaptive refinement in the crack zone with solution transfer.
-- Direct solvers from SuiteSparse (CHOLMOD Cholesky with LU fallback), or CG.
+- Direct solvers from SuiteSparse (CHOLMOD Cholesky with LU fallback), or CG with an SSOR or Jacobi preconditioner.
 - Checkpoint/restart, ParaView output with a `.pvd` time series, a detailed log with the staggered iteration history.
 
 ### Requirements
@@ -79,7 +79,7 @@ All input is in one deal.II parameter file (`.prm`). The example files list ever
 - **Mesh refinement**: `pre-refine` (global plus local refinements along the crack path of the scenario) or `adaptive-refine` (cells with d above a threshold are refined until h/l is below a limit).
 - **Staggered scheme**: maximum iterations per step, convergence criterion (`Residual`, `Energy`, `SinglePass`), residual and increment tolerances of u and d, over-relaxation omega, Anderson depth and the switching between over-relaxation and Anderson acceleration.
 - **Displacement subproblem** and **Phase-field subproblem**: Newton iteration cap and tolerance, line search; for d also the lower bound (`none`, `zero`, `previous step`), the upper bound and the tangent (`exact` or `convexified`, the default).
-- **Linear solver**: `Direct` or `CG`.
+- **Linear solver**: `Direct` or `CG`; for CG the preconditioner (`SSOR`, the default, with its relaxation parameter, default 1.2, or `Jacobi`).
 - **Output**: log file name, iteration history in the log, VTU output interval and directory.
 - **Checkpoint**: checkpoint interval, number of files kept, directory, and the file to restart from.
 - **Material region \<id\>**: one subsection per id in `Model/Material region ids` with the Lamé constants, length scale, gc and ft, the degradation function coefficients (p, a2, a3) and optional entries (viscosity, residual stiffness). All values in consistent units.

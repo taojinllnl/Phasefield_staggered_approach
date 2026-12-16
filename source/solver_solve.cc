@@ -66,6 +66,40 @@ namespace PhaseField
 
   template <int dim>
   void
+  PhaseFieldSplitSolve<dim>::solve_with_cg(const SparseMatrix<double> &matrix,
+                                           Vector<double>             &solution,
+                                           const Vector<double> &rhs) const
+  {
+    // relative tolerance: independent of the magnitude of the right-hand side
+    // (with a tiny absolute floor as a guard)
+    SolverControl solver_control(1e6, std::max(1e-10 * rhs.l2_norm(), 1e-30));
+    SolverCG<Vector<double>> cg(solver_control);
+
+    switch (m_parameters.m_cg_preconditioner)
+      {
+        case CGPreconditioner::jacobi:
+          {
+            PreconditionJacobi<SparseMatrix<double>> preconditioner;
+            preconditioner.initialize(matrix);
+            cg.solve(matrix, solution, rhs, preconditioner);
+            return;
+          }
+        case CGPreconditioner::ssor:
+          {
+            PreconditionSSOR<SparseMatrix<double>> preconditioner;
+            preconditioner.initialize(
+              matrix,
+              PreconditionSSOR<SparseMatrix<double>>::AdditionalData(
+                m_parameters.m_ssor_relaxation));
+            cg.solve(matrix, solution, rhs, preconditioner);
+            return;
+          }
+      }
+    AssertThrow(false, ExcInternalError());
+  }
+
+  template <int dim>
+  void
   PhaseFieldSplitSolve<dim>::solve_linear_system_u(
     Vector<double> &newton_update_u)
   {
@@ -79,19 +113,7 @@ namespace PhaseField
       }
     else if (m_parameters.m_type_linear_solver == LinearSolverType::CG)
       {
-        // relative tolerance: independent of the magnitude of the residual
-        // (with a tiny absolute floor as a guard)
-        SolverControl solver_control_u(
-          1e6, std::max(1e-10 * m_system_rhs_u.l2_norm(), 1e-30));
-        SolverCG<Vector<double>> cg_u(solver_control_u);
-
-        PreconditionSSOR<SparseMatrix<double>> preconditioner_u;
-        preconditioner_u.initialize(m_tangent_matrix_u, 1.2);
-
-        cg_u.solve(m_tangent_matrix_u,
-                   newton_update_u,
-                   m_system_rhs_u,
-                   preconditioner_u);
+        solve_with_cg(m_tangent_matrix_u, newton_update_u, m_system_rhs_u);
       }
     else
       {
@@ -118,19 +140,7 @@ namespace PhaseField
       }
     else if (m_parameters.m_type_linear_solver == LinearSolverType::CG)
       {
-        // relative tolerance: independent of the magnitude of the residual
-        // (with a tiny absolute floor as a guard)
-        SolverControl solver_control_phasefield(
-          1e6, std::max(1e-10 * m_system_rhs_d.l2_norm(), 1e-30));
-        SolverCG<Vector<double>> cg_phasefield(solver_control_phasefield);
-
-        PreconditionSSOR<SparseMatrix<double>> preconditioner_phasefield;
-        preconditioner_phasefield.initialize(m_tangent_matrix_d, 1.2);
-
-        cg_phasefield.solve(m_tangent_matrix_d,
-                            newton_update_d,
-                            m_system_rhs_d,
-                            preconditioner_phasefield);
+        solve_with_cg(m_tangent_matrix_d, newton_update_d, m_system_rhs_d);
       }
     else
       {

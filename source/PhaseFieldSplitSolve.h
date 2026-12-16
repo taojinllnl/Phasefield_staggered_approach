@@ -298,6 +298,12 @@ namespace PhaseField
                              unsigned int    itr_stagger);
     void
     solve_linear_system_u(Vector<double> &newton_update_u);
+    // CG with the preconditioner of subsection Linear solver, relative
+    // tolerance 1e-10 of the right-hand side
+    void
+    solve_with_cg(const SparseMatrix<double> &matrix,
+                  Vector<double>             &solution,
+                  const Vector<double>       &rhs) const;
 
     unsigned int
     phasefield_step(unsigned int itr_stagger);
